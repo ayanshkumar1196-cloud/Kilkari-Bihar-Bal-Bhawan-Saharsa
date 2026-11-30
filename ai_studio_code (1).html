@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>किलकारी बिहार बाल भवन, सहरसा | Kilkari Saharsa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #ff6b35;
+      --secondary: #004e89;
+      --accent: #f7c59f;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--secondary), #002d5a);
+      color: white;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo-area h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .logo-area span {
+      font-size: 0.85rem;
+      color: var(--accent);
+      display: block;
+    }
+
+    .btn {
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-admin {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-admin:hover {
+      background: #e85a25;
+      transform: translateY(-2px);
+    }
+
+    .btn-add {
+      background: #10b981;
+      color: white;
+      display: none;
+    }
+
+    .btn-add:hover {
+      background: #059669;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 3rem 1rem 2rem;
+      background: linear-gradient(180deg, #e2e8f0 0%, var(--bg) 100%);
+    }
+
+    .hero h2 {
+      font-size: 2.1rem;
+      color: var(--secondary);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: auto;
+      color: #64748b;
+      font-size: 1rem;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1100px;
+      margin: 1.5rem auto 3rem;
+      padding: 0 1rem;
+    }
+
+    .header-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      color: var(--secondary);
+      border-left: 5px solid var(--primary);
+      padding-left: 10px;
+    }
+
+    /* Events Grid */
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .event-card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      border-top: 4px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .event-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+    }
+
+    .event-date {
+      display: inline-block;
+      background: #eff6ff;
+      color: var(--secondary);
+      padding: 0.35rem 0.75rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: 6px;
+      margin-bottom: 0.8rem;
+    }
+
+    .event-title {
+      font-size: 1.25rem;
+      color: #0f172a;
+      margin-bottom: 0.6rem;
+    }
+
+    .event-desc {
+      color: #475569;
+      font-size: 0.95rem;
+      margin-bottom: 1.2rem;
+      white-space: pre-wrap;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: flex-end;
+      border-top: 1px solid #f1f5f9;
+      padding-top: 0.8rem;
+    }
+
+    .btn-delete {
+      background: var(--danger);
+      color: white;
+      border: none;
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: background 0.2s;
+    }
+
+    .btn-delete:hover {
+      background: #dc2626;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(4px);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      padding: 1rem;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .modal-content h3 {
+      color: var(--secondary);
+      margin-bottom: 1.2rem;
+      font-size: 1.3rem;
+    }
+
+    .modal-content input, .modal-content textarea {
+      width: 100%;
+      padding: 0.75rem;
+      margin-bottom: 1rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      outline: none;
+      font-size: 0.95rem;
+    }
+
+    .modal-content input:focus, .modal-content textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 0.5rem;
+    }
+
+    .btn-secondary {
+      background: #64748b;
+      color: white;
+    }
+
+    #loading-msg {
+      text-align: center;
+      color: #64748b;
+      font-size: 1.1rem;
+      padding: 3rem 0;
+    }
+
+    #empty-msg {
+      display: none;
+      text-align: center;
+      color: #94a3b8;
+      font-size: 1.1rem;
+      padding: 3rem 0;
+    }
+  </style>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo-area">
+      <h1>किलकारी बिहार बाल भवन</h1>
+      <span>प्रमंडल / जिला केंद्र - सहरसा (Saharsa)</span>
+    </div>
+    <button class="btn btn-admin" id="authBtn" onclick="toggleAuthModal()">Admin Login</button>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h2>आगामी कार्यक्रम एवं गतिविधियाँ</h2>
+    <p>किलकारी बिहार बाल भवन, सहरसा में आयोजित होने वाले सभी आयोजनों, कार्यशालाओं एवं प्रतियोगिताओं की आधिकारिक सूचना।</p>
+  </section>
+
+  <!-- Container -->
+  <main class="container">
+    <div class="header-actions">
+      <h3 class="section-title">सभी इवेंट्स</h3>
+      <button class="btn btn-add" id="addEventBtn" onclick="openAddEventModal()">+ नया इवेंट जोड़ें</button>
+    </div>
+
+    <div id="loading-msg">डेटा लोड हो रहा है, कृपया प्रतीक्षा करें...</div>
+    <div id="empty-msg">वर्तमान में कोई नया इवेंट उपलब्ध नहीं है।</div>
+    <div class="events-grid" id="eventsGrid"></div>
+  </main>
+
+  <!-- Admin Login Modal -->
+  <div class="modal" id="loginModal">
+    <div class="modal-content">
+      <h3>Admin Login</h3>
+      <input type="email" id="adminEmail" placeholder="Email" autocomplete="off">
+      <input type="password" id="adminPassword" placeholder="Password" autocomplete="off">
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closeModal('loginModal')">रद्द करें</button>
+        <button class="btn btn-admin" onclick="handleAdminLogin()">Login</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Event Modal -->
+  <div class="modal" id="addEventModal">
+    <div class="modal-content">
+      <h3>नया इवेंट जोड़ें</h3>
+      <input type="text" id="evTitle" placeholder="इवेंट का नाम (Title)">
+      <input type="date" id="evDate">
+      <textarea id="evDesc" rows="4" placeholder="कार्यक्रम का विवरण (Details)"></textarea>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closeModal('addEventModal')">बंद करें</button>
+        <button class="btn btn-admin" onclick="saveEventToFirebase()">पोस्ट करें</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. आपकी Firebase कॉन्फिगरेशन
+    const firebaseConfig = {
+      apiKey: "AIzaSyDX2sSm2ZYwOFQPn6YoJyNKnXEY0Ls0_rk",
+      authDomain: "kilkari-web.firebaseapp.com",
+      projectId: "kilkari-web",
+      storageBucket: "kilkari-web.firebasestorage.app",
+      messagingSenderId: "334214513004",
+      appId: "1:334214513004:web:d914836dc44b0802093349",
+      measurementId: "G-YJNRZ5N7EX"
+    };
+
+    // Firebase Initialize
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    // 2. Admin Credentials
+    const REQUIRED_EMAIL = "ayanshkumar.1196@gmail.com";
+    const REQUIRED_PASS = "20634";
+    let isAdmin = false;
+    let eventsList = [];
+
+    // Modals
+    function toggleAuthModal() {
+      if (isAdmin) {
+        isAdmin = false;
+        document.getElementById('authBtn').innerText = "Admin Login";
+        document.getElementById('addEventBtn').style.display = "none";
+        renderEvents();
+        alert("सफलतापूर्वक लॉगआउट हो गया!");
+      } else {
+        document.getElementById('adminEmail').value = "";
+        document.getElementById('adminPassword').value = "";
+        document.getElementById('loginModal').style.display = "flex";
+      }
+    }
+
+    function openAddEventModal() {
+      document.getElementById('evTitle').value = "";
+      document.getElementById('evDate').value = "";
+      document.getElementById('evDesc').value = "";
+      document.getElementById('addEventModal').style.display = "flex";
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = "none";
+    }
+
+    // Verify Login
+    function handleAdminLogin() {
+      const email = document.getElementById('adminEmail').value.trim();
+      const pass = document.getElementById('adminPassword').value.trim();
+
+      if (email === REQUIRED_EMAIL && pass === REQUIRED_PASS) {
+        isAdmin = true;
+        closeModal('loginModal');
+        document.getElementById('authBtn').innerText = "Logout";
+        document.getElementById('addEventBtn').style.display = "inline-block";
+        alert("Admin Login सफल रहा!");
+        renderEvents();
+      } else {
+        alert("गलत Email या Password!");
+      }
+    }
+
+    // 3. Firestore Listener (इवेंट्स लोड करना)
+    db.collection("events").orderBy("date", "desc").onSnapshot((snapshot) => {
+      eventsList = [];
+      snapshot.forEach((doc) => {
+        eventsList.push({ id: doc.id, ...doc.data() });
+      });
+
+      document.getElementById('loading-msg').style.display = "none";
+      renderEvents();
+    }, (error) => {
+      console.error("Error loading events: ", error);
+      document.getElementById('loading-msg').innerText = "इवेंट्स लोड करने में समस्या आ रही है। कृपया सुनिश्चित करें कि Firestore Database Test Mode में चालू है।";
+    });
+
+    // कार्ड्स दिखाना (Render UI)
+    function renderEvents() {
+      const grid = document.getElementById('eventsGrid');
+      const emptyMsg = document.getElementById('empty-msg');
+      grid.innerHTML = "";
+
+      if (eventsList.length === 0) {
+        emptyMsg.style.display = "block";
+        return;
+      } else {
+        emptyMsg.style.display = "none";
+      }
+
+      eventsList.forEach(event => {
+        const card = document.createElement('div');
+        card.className = "event-card";
+
+        let deleteBtnHtml = "";
+        if (isAdmin) {
+          deleteBtnHtml = `
+            <div class="card-footer">
+              <button class="btn-delete" onclick="deleteEvent('${event.id}')">🗑️ डिलीट करें</button>
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div>
+            <span class="event-date">📅 दिनांक: ${event.date || 'सूचना जल्द'}</span>
+            <h4 class="event-title">${escapeHtml(event.title)}</h4>
+            <p class="event-desc">${escapeHtml(event.desc)}</p>
+          </div>
+          ${deleteBtnHtml}
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    // 4. नया इवेंट सेव करना (Create)
+    function saveEventToFirebase() {
+      const title = document.getElementById('evTitle').value.trim();
+      const date = document.getElementById('evDate').value;
+      const desc = document.getElementById('evDesc').value.trim();
+
+      if (!title || !date || !desc) {
+        alert("कृपया सभी जानकारी भरें!");
+        return;
+      }
+
+      db.collection("events").add({
+        title: title,
+        date: date,
+        desc: desc,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      })
+      .then(() => {
+        alert("नया इवेंट सफलतापूर्वक पोस्ट हो गया!");
+        closeModal('addEventModal');
+      })
+      .catch((err) => {
+        alert("एरर आया: " + err.message);
+      });
+    }
+
+    // 5. इवेंट डिलीट करना (Delete)
+    function deleteEvent(id) {
+      if (confirm("क्या आप वाकई इस इवेंट को डिलीट करना चाहते हैं?")) {
+        db.collection("events").doc(id).delete()
+          .then(() => {
+            alert("इवेंट हटा दिया गया!");
+          })
+          .catch((err) => {
+            alert("डिलीट करने में एरर आया: " + err.message);
+          });
+      }
+    }
+
+    // XSS Protection
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+  </script>
+</body>
+</html>
